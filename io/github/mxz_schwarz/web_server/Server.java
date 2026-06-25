@@ -1,4 +1,4 @@
-    package io.github.mxz_schwarz.web_server;
+package io.github.mxz_schwarz.web_server;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -32,7 +32,7 @@ class Server {
     }
 
     static void main(String... args) throws IOException {
-        var server = HttpServer.create(new InetSocketAddress(6000), 0);
+        var server = HttpServer.create(new InetSocketAddress("0.0.0.0", 8080), 0);
         server.createContext("/", Server::handleExchange);
         server.start();
     }
